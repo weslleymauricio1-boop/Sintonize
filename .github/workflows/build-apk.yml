@@ -19,11 +19,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+      - name: Force Java 17
+        run: |
+          cat > source/SintonizeAndroid/java17.init.gradle <<'EOF'
+          allprojects {
+            tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+              sourceCompatibility = '17'
+              targetCompatibility = '17'
+            }
+          }
+          EOF
+
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -53,7 +59,7 @@ jobs:
 
       - name: Build debug APK
         working-directory: source/SintonizeAndroid
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon --init-script java17.init.gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
