@@ -35,8 +35,9 @@ jobs:
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      -       - name: Extract Sintonize project
+     
+     
+      - name: Extract Sintonize project
         run: unzip SintonizeAndroid-starter.zip -d source
 
       - name: Fix Java and Kotlin versions
