@@ -19,9 +19,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      
       - name: Force Java 17
+        working-directory: source/SintonizeAndroid
         run: |
-          cat > source/SintonizeAndroid/java17.init.gradle <<'EOF'
+          cat > java17.init.gradle <<'EOF'
           allprojects {
             tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
               sourceCompatibility = '17'
@@ -29,6 +31,7 @@ jobs:
             }
           }
           EOF
+          
 
 
       - name: Set up Gradle
